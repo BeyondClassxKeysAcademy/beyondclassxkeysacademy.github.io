@@ -17,42 +17,43 @@
   <style>
     /* =========================================================================
        ADAPTIVE CHROME VARIABLES (HEADER, HERO, COMBINED & FOOTER SHIFT SMOOTHLY)
-       BeyondClass owns Warm Ivory & Gold; Keys Academy owns Deep Navy & Gold.
+       BeyondClass owns Crisp Off-White, Royal Blue & Warm Amber;
+       Keys Academy owns Deep Royal Blue & Bright Amber.
        ========================================================================= */
     :root,
     body[data-theme="beyond"] {
-      --bg-primary: #FDFBF7;
-      --bg-secondary: #F6F1E7;
+      --bg-primary: #F7FAFE;
+      --bg-secondary: #EEF3FA;
       --bg-card: #FFFFFF;
-      --bg-input: #FAF7F0;
-      --border-subtle: rgba(28, 25, 23, 0.11);
-      --border-accent: rgba(180, 128, 16, 0.45);
-      --text-primary: #1C1917;
-      --text-secondary: #44403C;
-      --text-muted: #78716C;
-      --accent: #B48010;
-      --accent-bright: #C99622;
-      --accent-soft: rgba(180, 128, 16, 0.10);
+      --bg-input: #F4F7FC;
+      --border-subtle: rgba(15, 35, 71, 0.12);
+      --border-accent: rgba(234, 88, 12, 0.45);
+      --text-primary: #0F2347;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --accent: #EA580C;
+      --accent-bright: #F97316;
+      --accent-soft: rgba(234, 88, 12, 0.10);
       --accent-contrast: #FFFFFF;
-      --header-bg: rgba(253, 251, 247, 0.94);
-      --shadow-card: 0 12px 28px -14px rgba(28, 25, 23, 0.16);
+      --header-bg: rgba(247, 250, 254, 0.94);
+      --shadow-card: 0 12px 28px -14px rgba(15, 35, 71, 0.16);
     }
 
     body[data-theme="keys"] {
-      --bg-primary: #091024;
-      --bg-secondary: #101A36;
-      --bg-card: #121E3D;
-      --bg-input: #091024;
-      --border-subtle: rgba(255, 255, 255, 0.12);
-      --border-accent: rgba(212, 175, 55, 0.48);
+      --bg-primary: #07132A;
+      --bg-secondary: #0F2347;
+      --bg-card: #122852;
+      --bg-input: #07132A;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+      --border-accent: rgba(255, 138, 76, 0.50);
       --text-primary: #F8FAFC;
       --text-secondary: #CBD5E1;
       --text-muted: #94A3B8;
-      --accent: #D4AF37;
-      --accent-bright: #E8C766;
-      --accent-soft: rgba(212, 175, 55, 0.15);
-      --accent-contrast: #091024;
-      --header-bg: rgba(9, 16, 36, 0.93);
+      --accent: #FF8A4C;
+      --accent-bright: #F97316;
+      --accent-soft: rgba(234, 88, 12, 0.18);
+      --accent-contrast: #FFFFFF;
+      --header-bg: rgba(7, 19, 42, 0.93);
       --shadow-card: 0 14px 32px -12px rgba(0, 0, 0, 0.48);
     }
 
@@ -131,17 +132,154 @@
     /* Full-bleed split photographic hero banner overlay */
     .hero-photo-overlay {
       background:
-        linear-gradient(180deg, rgba(16, 18, 28, 0.72) 0%, rgba(16, 18, 28, 0.56) 45%, rgba(12, 14, 24, 0.86) 100%);
+        linear-gradient(180deg, rgba(7, 19, 42, 0.76) 0%, rgba(15, 35, 71, 0.56) 45%, rgba(7, 19, 42, 0.88) 100%);
     }
     .hero-photo-seam {
-      background: linear-gradient(90deg, rgba(16, 18, 28, 0) 0%, rgba(16, 18, 28, 0.55) 50%, rgba(16, 18, 28, 0) 100%);
+      background: linear-gradient(90deg, rgba(7, 19, 42, 0) 0%, rgba(7, 19, 42, 0.58) 50%, rgba(7, 19, 42, 0) 100%);
+    }
+
+    /* Flyer-inspired full-bleed photographic washes and piano-key trim */
+    .beyond-backdrop-wash {
+      background: linear-gradient(
+        145deg,
+        rgba(247, 250, 255, 0.86) 0%,
+        rgba(229, 238, 251, 0.82) 52%,
+        rgba(255, 241, 232, 0.86) 100%
+      );
+    }
+    .keys-backdrop-wash {
+      background:
+        radial-gradient(circle at 82% 16%, rgba(234, 88, 12, 0.22) 0%, transparent 45%),
+        linear-gradient(
+          155deg,
+          rgba(12, 29, 62, 0.82) 0%,
+          rgba(7, 18, 40, 0.88) 55%,
+          rgba(18, 43, 88, 0.84) 100%
+        );
+    }
+    .piano-keys-strip {
+      height: 16px;
+      background-color: #FFFFFF;
+      background-image: repeating-linear-gradient(
+        to right,
+        #FFFFFF 0px, #FFFFFF 17px,
+        #CBD5E1 17px, #CBD5E1 18px
+      );
+      position: relative;
+      overflow: hidden;
+    }
+    .piano-keys-strip::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0px, transparent 11px,
+        #07132A 11px, #07132A 21px,
+        transparent 21px, transparent 29px,
+        #07132A 29px, #07132A 39px,
+        transparent 39px, transparent 65px,
+        #07132A 65px, #07132A 75px,
+        transparent 75px, transparent 83px,
+        #07132A 83px, #07132A 93px,
+        transparent 93px, transparent 101px,
+        #07132A 101px, #07132A 111px,
+        transparent 111px, transparent 126px
+      );
+    }
+
+    /* Brand-specific cards so both streams look cohesive and distinct on the same page */
+    .beyond-card {
+      background-color: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(15, 35, 71, 0.13);
+      box-shadow: 0 12px 26px -14px rgba(15, 35, 71, 0.16);
+      backdrop-filter: blur(6px);
+    }
+    .beyond-card:hover {
+      border-color: rgba(234, 88, 12, 0.55);
+    }
+    .beyond-card-featured {
+      background-color: #FFFFFF;
+      border: 2px solid #EA580C;
+      box-shadow: 0 16px 34px -14px rgba(234, 88, 12, 0.24);
+    }
+
+    .keys-card {
+      background-color: rgba(18, 40, 82, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(6px);
+    }
+    .keys-card:hover {
+      border-color: rgba(255, 138, 76, 0.58);
+    }
+    .keys-card-featured {
+      background-color: rgba(18, 40, 82, 0.98);
+      border: 2px solid #EA580C;
+      box-shadow: 0 18px 36px -12px rgba(234, 88, 12, 0.26);
+    }
+
+    /* Flyer-inspired full-bleed photographic washes and piano-key trim */
+    .beyond-backdrop-wash {
+      background: linear-gradient(
+        145deg,
+        rgba(252, 249, 242, 0.86) 0%,
+        rgba(244, 237, 224, 0.82) 52%,
+        rgba(252, 244, 224, 0.87) 100%
+      );
+    }
+    .keys-backdrop-wash {
+      background:
+        radial-gradient(circle at 82% 16%, rgba(212, 175, 55, 0.20) 0%, transparent 45%),
+        linear-gradient(
+          155deg,
+          rgba(13, 23, 51, 0.82) 0%,
+          rgba(6, 11, 26, 0.88) 55%,
+          rgba(22, 36, 71, 0.84) 100%
+        );
+    }
+    .piano-keys-strip {
+      height: 16px;
+      background-color: #FFFFFF;
+      background-image: repeating-linear-gradient(
+        to right,
+        #FFFFFF 0px, #FFFFFF 17px,
+        #CBD5E1 17px, #CBD5E1 18px
+      );
+      position: relative;
+      overflow: hidden;
+    }
+    .piano-keys-strip::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0px, transparent 11px,
+        #091024 11px, #091024 21px,
+        transparent 21px, transparent 29px,
+        #091024 29px, #091024 39px,
+        transparent 39px, transparent 65px,
+        #091024 65px, #091024 75px,
+        transparent 75px, transparent 83px,
+        #091024 83px, #091024 93px,
+        transparent 93px, transparent 101px,
+        #091024 101px, #091024 111px,
+        transparent 111px, transparent 126px
+      );
     }
 
     /* Brand-specific cards so both streams look warm and distinct on the same page */
     .beyond-card {
-      background-color: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(28, 25, 23, 0.10);
-      box-shadow: 0 12px 26px -14px rgba(28, 25, 23, 0.14);
+      background-color: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(28, 25, 23, 0.12);
+      box-shadow: 0 12px 26px -14px rgba(28, 25, 23, 0.16);
       backdrop-filter: blur(6px);
     }
     .beyond-card:hover {
@@ -240,13 +378,20 @@
         <!-- Left: BeyondClass Logo + Clear Subtitle -->
         <button id="header-beyond-btn" type="button" onclick="navigateToBrand('beyond')"
                 class="brand-switch-btn brand-switch-active flex items-center gap-2 sm:gap-3 px-2.5 sm:px-3.5 py-2 rounded-xl border theme-border hover:border-[var(--accent)] text-left focus:outline-none">
-          <!-- Bespoke BeyondClass Brand Emblem SVG (Open Book + Ascending Steps + Guiding Spark) -->
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FAF8F3] border border-[#B8860B]/45 flex items-center justify-center shrink-0 shadow-sm">
-            <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M18 3.5L19.6 8.4L24.5 10L19.6 11.6L18 16.5L16.4 11.6L11.5 10L16.4 8.4L18 3.5Z" fill="#B8860B"/>
-              <path d="M5.5 27.5V16.2C5.5 15.3 6.2 14.6 7.1 14.7C11.1 15.1 14.5 16.6 17.2 19.1V30.5C14.3 28.4 10.6 27.5 5.5 27.5Z" fill="#1A202C"/>
-              <path d="M30.5 27.5V16.2C30.5 15.3 29.8 14.6 28.9 14.7C24.9 15.1 21.5 16.6 18.8 19.1V30.5C21.7 28.4 25.4 27.5 30.5 27.5Z" fill="#B8860B"/>
-              <rect x="6" y="31.5" width="24" height="1.8" rx="0.9" fill="#D4AF37"/>
+          <!-- BeyondClass Open-Book & Graduation Cap BC Crest Logo (Royal Blue & Amber) -->
+          <span class="w-10 h-9 sm:w-11 sm:h-10 rounded-xl bg-white border border-[#0F2347]/20 flex items-center justify-center shrink-0 shadow-sm px-1">
+            <svg width="34" height="26" viewBox="0 0 54 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill="#0F2347" d="M27 1.2L37 5.2L27 9.2L17 5.2L27 1.2Z"/>
+              <path fill="#0F2347" d="M21.8 7.5V9.8C21.8 10.6 24.1 11.4 27 11.4C29.9 11.4 32.2 10.6 32.2 9.8V7.5L27 9.6L21.8 7.5Z"/>
+              <rect fill="#EA580C" x="35.6" y="5.4" width="1.4" height="4.8" rx="0.7"/>
+              <circle fill="#EA580C" cx="36.3" cy="10.9" r="1.3"/>
+              <path fill="#EA580C" d="M2 11.2C2 9.5 3.4 8.2 5.1 8.4C12.8 9.1 19.6 11.1 25.5 14.5V37.2C19.2 33.8 12.1 32.2 4.4 31.9C3 31.8 2 30.7 2 29.3V11.2Z"/>
+              <path fill="#0F2347" d="M52 11.2C52 9.5 50.6 8.2 48.9 8.4C41.2 9.1 34.4 11.1 28.5 14.5V37.2C34.8 33.8 41.9 32.2 49.6 31.9C51 31.8 52 30.7 52 29.3V11.2Z"/>
+              <path fill="#FFFFFF" d="M4.8 12.1C11.7 12.8 17.8 14.5 23.4 17.4V33.9C17.6 31.1 11.4 29.8 4.8 29.4V12.1Z"/>
+              <path fill="#FFFFFF" d="M49.2 12.1C42.3 12.8 36.2 14.5 30.6 17.4V33.9C36.4 31.1 42.6 29.8 49.2 29.4V12.1Z"/>
+              <rect fill="#EA580C" x="26.1" y="14.5" width="1.8" height="22.7" rx="0.9"/>
+              <path fill="#0F2347" d="M9.1 16.3H14.8C17.1 16.3 18.6 17.5 18.6 19.3C18.6 20.6 17.8 21.5 16.5 21.9C18.1 22.3 19.1 23.4 19.1 25C19.1 27.1 17.4 28.5 14.9 28.5H9.1V16.3ZM11.8 18.4V21H14.2C15.2 21 15.8 20.4 15.8 19.7C15.8 18.9 15.2 18.4 14.2 18.4H11.8ZM11.8 23V26.3H14.5C15.6 26.3 16.3 25.7 16.3 24.6C16.3 23.6 15.6 23 14.5 23H11.8Z"/>
+              <path fill="#EA580C" d="M40.3 28.8C36.5 28.8 34 26.2 34 22.4C34 18.6 36.5 16 40.3 16C42.4 16 44.1 16.9 45.2 18.4L43 20C42.3 19.1 41.4 18.5 40.3 18.5C38.3 18.5 37 20.1 37 22.4C37 24.7 38.3 26.3 40.3 26.3C41.5 26.3 42.4 25.7 43.1 24.8L45.3 26.4C44.1 27.9 42.4 28.8 40.3 28.8Z"/>
             </svg>
           </span>
           <span class="leading-tight">
@@ -267,22 +412,16 @@
             <span class="block font-display font-extrabold text-xs sm:text-sm tracking-tight theme-text-primary">Keys Academy</span>
             <span class="block text-[10px] sm:text-[11px] font-semibold theme-accent">Piano Lessons</span>
           </span>
-          <!-- Bespoke Keys Academy Brand Emblem SVG (Stylized Gold K + Accurate 1-Octave Keys) -->
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#091024] border border-[#D4AF37]/50 flex items-center justify-center shrink-0 shadow-sm">
-            <svg width="28" height="24" viewBox="0 0 44 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M5 4H10V15.5L20 4H26.5L15.5 16.5L27 29.5H20.2L10 18V29.5H5V4Z" fill="#D4AF37"/>
-              <rect x="21" y="19" width="21" height="13" rx="1.5" fill="#F8FAFC"/>
-              <line x1="24" y1="19" x2="24" y2="32" stroke="#091024" stroke-width="0.8"/>
-              <line x1="27" y1="19" x2="27" y2="32" stroke="#091024" stroke-width="0.8"/>
-              <line x1="30" y1="19" x2="30" y2="32" stroke="#091024" stroke-width="0.8"/>
-              <line x1="33" y1="19" x2="33" y2="32" stroke="#091024" stroke-width="0.8"/>
-              <line x1="36" y1="19" x2="36" y2="32" stroke="#091024" stroke-width="0.8"/>
-              <line x1="39" y1="19" x2="39" y2="32" stroke="#091024" stroke-width="0.8"/>
-              <rect x="23" y="19" width="2" height="7.8" rx="0.4" fill="#091024"/>
-              <rect x="26" y="19" width="2" height="7.8" rx="0.4" fill="#091024"/>
-              <rect x="32" y="19" width="2" height="7.8" rx="0.4" fill="#091024"/>
-              <rect x="35" y="19" width="2" height="7.8" rx="0.4" fill="#091024"/>
-              <rect x="38" y="19" width="2" height="7.8" rx="0.4" fill="#091024"/>
+          <!-- Keys Academy Integrated KA Piano-Key Monogram Logo (Royal Blue & Amber) -->
+          <span class="w-10 h-9 sm:w-11 sm:h-10 rounded-xl bg-[#0F2347] border border-[#FF8A4C]/50 flex items-center justify-center shrink-0 shadow-sm px-1">
+            <svg width="32" height="24" viewBox="0 0 50 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill="#FF8A4C" d="M3 4.5H8.3V16.2L18.9 4.5H25.3L14.3 16.9L23 31.5H16.9L10.2 20.1L8.3 22.1V31.5H3V4.5Z"/>
+              <path fill="#FFFFFF" d="M32.5 4.5H37.5L47.2 31.5H41.6L35 11.4L28.4 31.5H22.8L32.5 4.5Z"/>
+              <rect x="28.3" y="21.5" width="13.4" height="10" rx="1.2" fill="#FFFFFF"/>
+              <line x1="32.8" y1="21.5" x2="32.8" y2="31.5" stroke="#0F2347" stroke-width="0.9"/>
+              <line x1="37.2" y1="21.5" x2="37.2" y2="31.5" stroke="#0F2347" stroke-width="0.9"/>
+              <rect fill="#07132A" x="31.6" y="21.5" width="2.4" height="6" rx="0.4"/>
+              <rect fill="#07132A" x="36" y="21.5" width="2.4" height="6" rx="0.4"/>
             </svg>
           </span>
         </button>
@@ -306,7 +445,7 @@
     <!-- =========================================================================
          2. FULL-BLEED PHOTOGRAPHIC BANNER + INTRO + STREAM SELECTOR
          ========================================================================= -->
-    <section id="welcome-hero" class="relative overflow-hidden bg-[#121624]">
+    <section id="welcome-hero" class="relative overflow-hidden bg-[#07132A]">
 
       <!-- Split Photographic Banner: Black Kids Studying (Left) + Black Kids Playing Piano (Right) -->
       <div class="relative min-h-[430px] sm:min-h-[480px] flex items-center">
@@ -315,14 +454,14 @@
           <div class="relative h-full w-full overflow-hidden">
             <img src="https://images.pexels.com/photos/6437479/pexels-photo-6437479.jpeg?auto=compress&cs=tinysrgb&w=1400"
                  alt="Black children smiling and reading a book together during study time"
-                 onerror="this.src='https://placehold.co/900x700/2A251D/E8C766?text=BeyondClass+Study'"
+                 onerror="this.src='https://placehold.co/900x700/0F2347/FF8A4C?text=BeyondClass+Study'"
                  class="w-full h-full object-cover object-center scale-[1.02]" />
           </div>
           <!-- Right Half: Smiling Black siblings at the piano -->
           <div class="relative h-full w-full overflow-hidden hidden md:block">
             <img src="https://images.pexels.com/photos/6437546/pexels-photo-6437546.jpeg?auto=compress&cs=tinysrgb&w=1400"
                  alt="Smiling Black children enjoying a piano lesson at home"
-                 onerror="this.src='https://placehold.co/900x700/0D1730/E8C766?text=Keys+Academy+Piano'"
+                 onerror="this.src='https://placehold.co/900x700/07132A/FF8A4C?text=Keys+Academy+Piano'"
                  class="w-full h-full object-cover object-center scale-[1.02]" />
           </div>
         </div>
@@ -341,11 +480,11 @@
 
         <!-- Introductory Text Overlaid Cleanly Over the Real Photography -->
         <div class="relative z-10 max-w-[1160px] mx-auto px-4 sm:px-6 py-14 sm:py-20 text-center text-white">
-          <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#E8C766]">
-            Live 1-on-1 Online Classes for Families in Nigeria, the US, UK &amp; Canada
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#FF8A4C]">
+            Live 1-on-1 Online Classes for Families in Nigeria, US, UK &amp; More
           </p>
           <h1 class="mt-3 font-display font-bold text-3xl sm:text-5xl lg:text-[54px] leading-[1.12] text-white drop-shadow-sm">
-            Welcome to BeyondClass <span class="italic text-[#E8C766]">x</span> Keys Academy
+            Welcome to BeyondClass <span class="italic text-[#FF8A4C]">x</span> Keys Academy
           </h1>
           <p class="mt-5 text-sm sm:text-base lg:text-[17px] text-[#F1F5F9] max-w-3xl mx-auto leading-relaxed">
             A joint learning brand founded by Tutor Dan, giving children real opportunities to grow beyond the classroom in their academics or through music, particularly piano. Through <strong class="text-white">BeyondClass</strong>, we offer live 1-on-1 elementary after-school tutoring for Pre-K to Grade 6 students in Reading/English, Math, and General Science. Through <strong class="text-white">Keys Academy</strong>, we offer private 1-on-1 piano lessons for kids, teens, and adults, with other instruments available as well.
@@ -354,15 +493,15 @@
           <!-- Quiet Photo-Story Cues -->
           <div class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#E2E8F0]">
             <span class="inline-flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#E8C766]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#FF8A4C]"></span>
               Pre-K to Grade 6 Core Academics
             </span>
             <span class="inline-flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#E8C766]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#FF8A4C]"></span>
               Play-By-Ear Piano &amp; Music Coaching
             </span>
             <span class="inline-flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#E8C766]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#FF8A4C]"></span>
               Taught Live on Google Meet
             </span>
           </div>
@@ -385,26 +524,26 @@
 
             <!-- Left Card: BeyondClass with Real Student-at-Laptop Photo -->
             <button type="button" onclick="navigateToBrand('beyond')"
-                    class="group text-left rounded-2xl overflow-hidden bg-white border border-[#1C1917]/12 hover:border-[#B48010] shadow-md hover:shadow-xl transition-all duration-300 focus:outline-none flex flex-col">
-              <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-[#F6F1E7]">
+                    class="group text-left rounded-2xl overflow-hidden bg-white border border-[#0F2347]/15 hover:border-[#EA580C] shadow-md hover:shadow-xl transition-all duration-300 focus:outline-none flex flex-col">
+              <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-[#EEF3FA]">
                 <img src="https://images.pexels.com/photos/5905712/pexels-photo-5905712.jpeg?auto=compress&cs=tinysrgb&w=1000"
                      alt="Young Black student taking an online tutoring class on a laptop at home"
-                     onerror="this.src='https://placehold.co/800x500/F6F1E7/B48010?text=BeyondClass+Academics'"
+                     onerror="this.src='https://placehold.co/800x500/EEF3FA/0F2347?text=BeyondClass+Academics'"
                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
-                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#1C1917] text-xs font-bold shadow-sm">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#EA580C] text-white text-xs font-bold shadow-sm">
                   Pre-K to Grade 6
                 </span>
               </div>
               <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 class="font-display font-bold text-xl sm:text-2xl text-[#1C1917]">
+                  <h3 class="font-display font-bold text-xl sm:text-2xl text-[#0F2347]">
                     BeyondClass: Academic Studies
                   </h3>
-                  <p class="mt-2 text-sm text-[#44403C] leading-relaxed">
+                  <p class="mt-2 text-sm text-[#334155] leading-relaxed">
                     Private 1-on-1 after-school tutoring in Reading/English, Math, and General Science built around your child's exact pace.
                   </p>
                 </div>
-                <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#B48010] group-hover:translate-x-1 transition-transform">
+                <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#EA580C] group-hover:translate-x-1 transition-transform">
                   Explore BeyondClass &rarr;
                 </span>
               </div>
@@ -412,13 +551,13 @@
 
             <!-- Right Card: Keys Academy with Real Young Pianist Photo -->
             <button type="button" onclick="navigateToBrand('keys')"
-                    class="group text-left rounded-2xl overflow-hidden bg-[#0D1730] border border-[#D4AF37]/30 hover:border-[#E8C766] shadow-md hover:shadow-xl transition-all duration-300 focus:outline-none flex flex-col">
-              <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-[#101A36]">
+                    class="group text-left rounded-2xl overflow-hidden bg-[#0F2347] border border-[#FF8A4C]/35 hover:border-[#FF8A4C] shadow-md hover:shadow-xl transition-all duration-300 focus:outline-none flex flex-col">
+              <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-[#07132A]">
                 <img src="https://images.pexels.com/photos/7577239/pexels-photo-7577239.jpeg?auto=compress&cs=tinysrgb&w=1000"
                      alt="Young Black girl practicing on an electric piano keyboard at home"
-                     onerror="this.src='https://placehold.co/800x500/101A36/E8C766?text=Keys+Academy+Piano'"
+                     onerror="this.src='https://placehold.co/800x500/0F2347/FF8A4C?text=Keys+Academy+Piano'"
                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
-                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#091024]/90 border border-[#D4AF37]/50 text-[#E8C766] text-xs font-bold shadow-sm">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#EA580C] text-white text-xs font-bold shadow-sm">
                   Kids, Teens &amp; Adults
                 </span>
               </div>
@@ -431,7 +570,7 @@
                     Live 1-on-1 Play-By-Ear piano coaching for Gospel and contemporary music (Drums, Bass, and Guitar also available).
                   </p>
                 </div>
-                <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#E8C766] group-hover:translate-x-1 transition-transform">
+                <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#FF8A4C] group-hover:translate-x-1 transition-transform">
                   Explore Keys Academy &rarr;
                 </span>
               </div>
@@ -453,64 +592,71 @@
     </section>
 
     <!-- =========================================================================
-         3. SECTION ONE: BEYONDCLASS (WHITE & GOLD WITH ACADEMIC BACKGROUND IMAGERY)
+         3. SECTION ONE: BEYONDCLASS (ROYAL BLUE, CRISP PAPER & WARM AMBER)
          ========================================================================= -->
     <section id="beyondclass-section" data-brand-section="beyond"
-             class="relative py-14 sm:py-20 bg-[#FAF6EE] text-[#1C1917] border-b border-[#B48010]/20 overflow-hidden">
+             class="relative py-14 sm:py-20 bg-[#EEF3FA] text-[#0F2347] border-b border-[#0F2347]/15 overflow-hidden">
 
-      <!-- Subtle Low-Opacity Background Photo (Focused Student Studying at Home Desk) -->
-      <img src="https://images.pexels.com/photos/5200784/pexels-photo-5200784.jpeg?auto=compress&cs=tinysrgb&w=1600"
+      <!-- Full-Bleed Academic Books Background Photo + Flyer-Inspired Gradient Wash -->
+      <img src="https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=1600"
            alt="" aria-hidden="true"
            onerror="this.style.display='none'"
-           class="absolute inset-0 w-full h-full object-cover opacity-[0.06] pointer-events-none select-none" />
-      <div class="absolute inset-0 bg-gradient-to-b from-[#FAF6EE]/88 via-[#FAF6EE]/82 to-[#FFFFFF]/92 pointer-events-none"></div>
+           class="absolute inset-0 w-full h-full object-cover object-center scale-105 pointer-events-none select-none" />
+      <div class="beyond-backdrop-wash absolute inset-0 pointer-events-none"></div>
 
       <div class="max-w-[1200px] mx-auto px-4 sm:px-6 relative z-10 space-y-11">
 
         <!-- Brand Lockup Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-white border border-[#B48010]/40 flex items-center justify-center shadow-sm shrink-0">
-              <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M18 3.5L19.6 8.4L24.5 10L19.6 11.6L18 16.5L16.4 11.6L11.5 10L16.4 8.4L18 3.5Z" fill="#B48010"/>
-                <path d="M5.5 27.5V16.2C5.5 15.3 6.2 14.6 7.1 14.7C11.1 15.1 14.5 16.6 17.2 19.1V30.5C14.3 28.4 10.6 27.5 5.5 27.5Z" fill="#1C1917"/>
-                <path d="M30.5 27.5V16.2C30.5 15.3 29.8 14.6 28.9 14.7C24.9 15.1 21.5 16.6 18.8 19.1V30.5C21.7 28.4 25.4 27.5 30.5 27.5Z" fill="#B48010"/>
-                <rect x="6" y="31.5" width="24" height="1.8" rx="0.9" fill="#D4AF37"/>
+            <div class="w-14 h-12 rounded-2xl bg-white border border-[#0F2347]/20 flex items-center justify-center shadow-md shrink-0 px-1.5">
+              <svg width="42" height="32" viewBox="0 0 54 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path fill="#0F2347" d="M27 1.2L37 5.2L27 9.2L17 5.2L27 1.2Z"/>
+                <path fill="#0F2347" d="M21.8 7.5V9.8C21.8 10.6 24.1 11.4 27 11.4C29.9 11.4 32.2 10.6 32.2 9.8V7.5L27 9.6L21.8 7.5Z"/>
+                <rect fill="#EA580C" x="35.6" y="5.4" width="1.4" height="4.8" rx="0.7"/>
+                <circle fill="#EA580C" cx="36.3" cy="10.9" r="1.3"/>
+                <path fill="#EA580C" d="M2 11.2C2 9.5 3.4 8.2 5.1 8.4C12.8 9.1 19.6 11.1 25.5 14.5V37.2C19.2 33.8 12.1 32.2 4.4 31.9C3 31.8 2 30.7 2 29.3V11.2Z"/>
+                <path fill="#0F2347" d="M52 11.2C52 9.5 50.6 8.2 48.9 8.4C41.2 9.1 34.4 11.1 28.5 14.5V37.2C34.8 33.8 41.9 32.2 49.6 31.9C51 31.8 52 30.7 52 29.3V11.2Z"/>
+                <path fill="#FFFFFF" d="M4.8 12.1C11.7 12.8 17.8 14.5 23.4 17.4V33.9C17.6 31.1 11.4 29.8 4.8 29.4V12.1Z"/>
+                <path fill="#FFFFFF" d="M49.2 12.1C42.3 12.8 36.2 14.5 30.6 17.4V33.9C36.4 31.1 42.6 29.8 49.2 29.4V12.1Z"/>
+                <rect fill="#EA580C" x="26.1" y="14.5" width="1.8" height="22.7" rx="0.9"/>
+                <path fill="#0F2347" d="M9.1 16.3H14.8C17.1 16.3 18.6 17.5 18.6 19.3C18.6 20.6 17.8 21.5 16.5 21.9C18.1 22.3 19.1 23.4 19.1 25C19.1 27.1 17.4 28.5 14.9 28.5H9.1V16.3ZM11.8 18.4V21H14.2C15.2 21 15.8 20.4 15.8 19.7C15.8 18.9 15.2 18.4 14.2 18.4H11.8ZM11.8 23V26.3H14.5C15.6 26.3 16.3 25.7 16.3 24.6C16.3 23.6 15.6 23 14.5 23H11.8Z"/>
+                <path fill="#EA580C" d="M40.3 28.8C36.5 28.8 34 26.2 34 22.4C34 18.6 36.5 16 40.3 16C42.4 16 44.1 16.9 45.2 18.4L43 20C42.3 19.1 41.4 18.5 40.3 18.5C38.3 18.5 37 20.1 37 22.4C37 24.7 38.3 26.3 40.3 26.3C41.5 26.3 42.4 25.7 43.1 24.8L45.3 26.4C44.1 27.9 42.4 28.8 40.3 28.8Z"/>
               </svg>
             </div>
             <div>
-              <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#B48010]">BeyondClass with Tutor Dan</span>
-              <h2 class="font-display font-bold text-2xl sm:text-4xl text-[#1C1917]">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#EA580C]">BeyondClass with Tutor Dan</span>
+              <h2 class="font-display font-bold text-2xl sm:text-4xl text-[#0F2347]">
                 Pre-K to Grade 6 Academic Studies
               </h2>
             </div>
           </div>
-          <p class="text-xs sm:text-sm text-[#44403C] max-w-md">
+          <p class="text-xs sm:text-sm text-[#334155] max-w-md">
             Live 1-on-1 after-school tutoring aligned with US elementary standards, billed on a 4-week monthly cycle.
           </p>
         </div>
 
         <!-- Pitch Card + Authentic Photo of Black Student Studying -->
         <div class="beyond-card rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-5 relative min-h-[250px] bg-[#EFE9DA]">
+          <div class="lg:col-span-5 relative min-h-[250px] bg-[#E1EAF6]">
             <img src="https://images.pexels.com/photos/5200784/pexels-photo-5200784.jpeg?auto=compress&cs=tinysrgb&w=1000"
                  alt="Focused Black schoolgirl studying and writing notes at a wooden desk"
-                 onerror="this.src='https://placehold.co/800x600/FAF6EE/B48010?text=BeyondClass+1-on-1+Study'"
+                 onerror="this.src='https://placehold.co/800x600/EEF3FA/0F2347?text=BeyondClass+1-on-1+Study'"
                  class="w-full h-full object-cover object-center" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917]/45 via-transparent to-transparent"></div>
-            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#1C1917] text-xs font-bold shadow-sm">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#07132A]/50 via-transparent to-transparent"></div>
+            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#0F2347] text-xs font-bold shadow-sm">
               Pre-K through Grade 6
             </span>
           </div>
           <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
-            <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#B48010]">Why BeyondClass?</span>
-            <h3 class="mt-1 font-display font-bold text-xl sm:text-2xl text-[#1C1917]">
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#EA580C]">Why BeyondClass?</span>
+            <h3 class="mt-1 font-display font-bold text-xl sm:text-2xl text-[#0F2347]">
               Why Should My Child Take Private After-School Tutoring?
             </h3>
-            <p class="mt-3 text-sm sm:text-base text-[#44403C] leading-relaxed">
+            <p class="mt-3 text-sm sm:text-base text-[#334155] leading-relaxed">
               In a busy classroom of twenty or more pupils, it is easy for a child to silently miss a foundational step in reading, math, or science and feel behind for months. BeyondClass removes classroom guesswork with dedicated 1-on-1 attention tailored to your child's exact pace.
             </p>
-            <p class="mt-3 text-sm sm:text-base text-[#44403C] leading-relaxed">
+            <p class="mt-3 text-sm sm:text-base text-[#334155] leading-relaxed">
               Instead of drilling worksheets by rote memory, Tutor Dan teaches from first principles so students truly understand how phonics, numbers, and scientific ideas work. Whether your child needs steady catch-up support or wants to move ahead of their grade level, every session builds clear weekly milestones and lasting confidence.
             </p>
           </div>
@@ -518,24 +664,39 @@
 
         <!-- Three Core Subjects Explained BEFORE Prices -->
         <div>
-          <h3 class="font-display font-bold text-lg sm:text-xl text-[#1C1917] mb-4">Core Academic Subjects</h3>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-[#0F2347] mb-4">Core Academic Subjects</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div class="p-6 rounded-2xl beyond-card border-t-4 border-t-[#B48010]">
-              <h4 class="font-display font-bold text-lg text-[#1C1917]">Reading &amp; English</h4>
-              <p class="mt-2.5 text-sm text-[#44403C] leading-relaxed">
-                Phonics, decoding, reading fluency, comprehension, grammar, vocabulary, and structured writing tailored to US Pre-K through Grade 6 standards.
+            <div class="p-6 rounded-2xl beyond-card border-t-4 border-t-[#EA580C]">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-[#FFF0E6] text-[#EA580C] border border-[#EA580C]/25 flex items-center justify-center shrink-0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </span>
+                <h4 class="font-display font-bold text-lg text-[#0F2347]">Reading &amp; English</h4>
+              </div>
+              <p class="mt-3 text-sm text-[#334155] leading-relaxed">
+                Reading aloud without stumbling, understanding passages, grammar, vocabulary, and writing clear sentences tailored to US Pre-K through Grade 6 standards.
               </p>
             </div>
-            <div class="p-6 rounded-2xl beyond-card border-t-4 border-t-[#B48010]">
-              <h4 class="font-display font-bold text-lg text-[#1C1917]">Mathematics</h4>
-              <p class="mt-2.5 text-sm text-[#44403C] leading-relaxed">
-                Number sense, core operations, fractions, decimals, geometry, ratios, and step-by-step word problem solving built from first principles.
+            <div class="p-6 rounded-2xl beyond-card border-t-4 border-t-[#EA580C]">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-[#FFF0E6] text-[#EA580C] border border-[#EA580C]/25 flex items-center justify-center shrink-0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+                </span>
+                <h4 class="font-display font-bold text-lg text-[#0F2347]">Mathematics</h4>
+              </div>
+              <p class="mt-3 text-sm text-[#334155] leading-relaxed">
+                Breaking down word problems, mastering fractions and decimals, and building confident mental math from first principles.
               </p>
             </div>
-            <div class="p-6 rounded-2xl beyond-card border-t-4 border-t-[#B48010]">
-              <h4 class="font-display font-bold text-lg text-[#1C1917]">General Science</h4>
-              <p class="mt-2.5 text-sm text-[#44403C] leading-relaxed">
-                Life, earth, and physical science concepts taught with clear visuals, everyday connections, and guided nonfiction reading.
+            <div class="p-6 rounded-2xl beyond-card border-t-4 border-t-[#EA580C]">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-[#FFF0E6] text-[#EA580C] border border-[#EA580C]/25 flex items-center justify-center shrink-0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v5.5L5.2 17.8A2 2 0 0 0 7 20.6h10a2 2 0 0 0 1.8-2.8L14 8.5V3"/></svg>
+                </span>
+                <h4 class="font-display font-bold text-lg text-[#0F2347]">General Science</h4>
+              </div>
+              <p class="mt-3 text-sm text-[#334155] leading-relaxed">
+                Making tricky life, earth, and physical science concepts click with clear visuals, real-life examples, and guided nonfiction reading.
               </p>
             </div>
           </div>
@@ -545,16 +706,16 @@
         <div>
           <div class="flex items-center justify-between gap-4 mb-4">
             <div>
-              <h3 class="font-display font-bold text-xl text-[#1A202C]">BeyondClass Single Student Plans</h3>
-              <p class="text-xs sm:text-sm text-[#64748B]">Our recommended 2x weekly plan leads below. Scroll sideways to see 1x, 3x, and Pre-K/K options.</p>
+              <h3 class="font-display font-bold text-xl text-[#0F2347]">BeyondClass Single Student Plans</h3>
+              <p class="text-xs sm:text-sm text-[#475569]">Our recommended 2x weekly plan leads below. Scroll sideways to see 1x, 3x, and Pre-K/K options.</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" onclick="scrollRow('beyond-single-row', -350)" aria-label="Scroll left"
-                      class="p-2 rounded-lg bg-white border border-[#1A202C]/15 hover:border-[#B8860B] text-[#1A202C] shadow-sm">
+                      class="p-2 rounded-lg bg-white border border-[#0F2347]/15 hover:border-[#EA580C] text-[#0F2347] shadow-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
               </button>
               <button type="button" onclick="scrollRow('beyond-single-row', 350)" aria-label="Scroll right"
-                      class="p-2 rounded-lg bg-white border border-[#1A202C]/15 hover:border-[#B8860B] text-[#1A202C] shadow-sm">
+                      class="p-2 rounded-lg bg-white border border-[#0F2347]/15 hover:border-[#EA580C] text-[#0F2347] shadow-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               </button>
             </div>
@@ -565,20 +726,20 @@
             <article class="pricing-slide-featured p-6 rounded-2xl beyond-card-featured flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
-                  <h4 class="font-display font-extrabold text-xl text-[#1A202C]">2x Beyond</h4>
-                  <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#B8860B] text-white">Recommended</span>
+                  <h4 class="font-display font-extrabold text-xl text-[#0F2347]">2x Beyond</h4>
+                  <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#EA580C] text-white">Recommended</span>
                 </div>
                 <div class="flex items-baseline gap-1">
-                  <span class="font-display font-extrabold text-3xl text-[#B8860B]">NGN 80,000</span>
+                  <span class="font-display font-extrabold text-3xl text-[#EA580C]">NGN 80,000</span>
                   <span class="text-xs text-[#64748B]">/ month</span>
                 </div>
-                <p class="mt-1 text-xs font-semibold text-[#4A5568]">45 mins, twice a week</p>
-                <p class="mt-3 text-sm text-[#4A5568] leading-relaxed">
+                <p class="mt-1 text-xs font-semibold text-[#334155]">45 mins, twice a week</p>
+                <p class="mt-3 text-sm text-[#334155] leading-relaxed">
                   Our most popular rhythm for steady elementary growth. Covers your chosen 2-subject combination (such as Reading/English and Math) with guided practice each week.
                 </p>
               </div>
               <button type="button" onclick="selectPlan('2x Beyond (NGN 80,000 / month)')"
-                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#B8860B] hover:bg-[#9E7309] text-white transition-colors">
+                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#EA580C] hover:bg-[#C2410C] text-white transition-colors">
                 Select 2x Beyond
               </button>
             </article>
@@ -587,19 +748,19 @@
             <article class="pricing-slide p-6 rounded-2xl beyond-card flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
-                  <h4 class="font-display font-bold text-lg text-[#1A202C]">1x Beyond</h4>
+                  <h4 class="font-display font-bold text-lg text-[#0F2347]">1x Beyond</h4>
                   <span class="text-xs font-semibold text-[#64748B]">45 mins, 1x/wk</span>
                 </div>
                 <div class="flex items-baseline gap-1">
-                  <span class="font-display font-extrabold text-3xl text-[#1A202C]">NGN 50,000</span>
+                  <span class="font-display font-extrabold text-3xl text-[#0F2347]">NGN 50,000</span>
                   <span class="text-xs text-[#64748B]">/ month</span>
                 </div>
-                <p class="mt-3 text-sm text-[#4A5568] leading-relaxed">
+                <p class="mt-3 text-sm text-[#334155] leading-relaxed">
                   Targeted weekly support focused on 1 chosen subject (Reading/English, Math, or General Science).
                 </p>
               </div>
               <button type="button" onclick="selectPlan('1x Beyond (NGN 50,000 / month)')"
-                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#B8860B]/10 border border-[#B8860B]/40 text-[#B8860B] hover:bg-[#B8860B] hover:text-white transition-colors">
+                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#EA580C]/10 border border-[#EA580C]/40 text-[#EA580C] hover:bg-[#EA580C] hover:text-white transition-colors">
                 Select 1x Beyond
               </button>
             </article>
@@ -608,19 +769,19 @@
             <article class="pricing-slide p-6 rounded-2xl beyond-card flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
-                  <h4 class="font-display font-bold text-lg text-[#1A202C]">3x Beyond</h4>
+                  <h4 class="font-display font-bold text-lg text-[#0F2347]">3x Beyond</h4>
                   <span class="text-xs font-semibold text-[#64748B]">45 mins, 3x/wk</span>
                 </div>
                 <div class="flex items-baseline gap-1">
-                  <span class="font-display font-extrabold text-3xl text-[#1A202C]">NGN 115,000</span>
+                  <span class="font-display font-extrabold text-3xl text-[#0F2347]">NGN 115,000</span>
                   <span class="text-xs text-[#64748B]">/ month</span>
                 </div>
-                <p class="mt-3 text-sm text-[#4A5568] leading-relaxed">
+                <p class="mt-3 text-sm text-[#334155] leading-relaxed">
                   Complete three-subject weekly rotation covering Reading/English, Math, and General Science for accelerated progress.
                 </p>
               </div>
               <button type="button" onclick="selectPlan('3x Beyond (NGN 115,000 / month)')"
-                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#B8860B]/10 border border-[#B8860B]/40 text-[#B8860B] hover:bg-[#B8860B] hover:text-white transition-colors">
+                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#EA580C]/10 border border-[#EA580C]/40 text-[#EA580C] hover:bg-[#EA580C] hover:text-white transition-colors">
                 Select 3x Beyond
               </button>
             </article>
@@ -629,20 +790,20 @@
             <article class="pricing-slide p-6 rounded-2xl beyond-card flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
-                  <h4 class="font-display font-bold text-lg text-[#1A202C]">Beyond LittleOne</h4>
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#B8860B]/12 text-[#B8860B]">Pre-K &amp; K</span>
+                  <h4 class="font-display font-bold text-lg text-[#0F2347]">Beyond LittleOne</h4>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF0E6] text-[#EA580C]">Pre-K &amp; K</span>
                 </div>
                 <div class="flex items-baseline gap-1">
-                  <span class="font-display font-extrabold text-3xl text-[#1A202C]">NGN 65,000</span>
+                  <span class="font-display font-extrabold text-3xl text-[#0F2347]">NGN 65,000</span>
                   <span class="text-xs text-[#64748B]">/ month</span>
                 </div>
-                <p class="mt-1 text-xs font-semibold text-[#4A5568]">30 mins, twice a week</p>
-                <p class="mt-3 text-sm text-[#4A5568] leading-relaxed">
+                <p class="mt-1 text-xs font-semibold text-[#334155]">30 mins, twice a week</p>
+                <p class="mt-3 text-sm text-[#334155] leading-relaxed">
                   Specially paced for Pre-K and Kindergarten learners (ages 4 to 5) to match younger attention spans while building early reading and number sense.
                 </p>
               </div>
               <button type="button" onclick="selectPlan('Beyond LittleOne (NGN 65,000 / month)')"
-                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#B8860B]/10 border border-[#B8860B]/40 text-[#B8860B] hover:bg-[#B8860B] hover:text-white transition-colors">
+                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#EA580C]/10 border border-[#EA580C]/40 text-[#EA580C] hover:bg-[#EA580C] hover:text-white transition-colors">
                 Select Beyond LittleOne
               </button>
             </article>
@@ -653,16 +814,16 @@
         <div>
           <div class="flex items-center justify-between gap-4 mb-4">
             <div>
-              <h3 class="font-display font-bold text-xl text-[#1A202C]">BeyondClass Sibling Plans</h3>
-              <p class="text-xs sm:text-sm text-[#64748B]">Family savings for two siblings enrolled in academic tutoring.</p>
+              <h3 class="font-display font-bold text-xl text-[#0F2347]">BeyondClass Sibling Plans</h3>
+              <p class="text-xs sm:text-sm text-[#475569]">Family savings for two siblings enrolled in academic tutoring.</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" onclick="scrollRow('beyond-sibling-row', -350)" aria-label="Scroll left"
-                      class="p-2 rounded-lg bg-white border border-[#1A202C]/15 hover:border-[#B8860B] text-[#1A202C] shadow-sm">
+                      class="p-2 rounded-lg bg-white border border-[#0F2347]/15 hover:border-[#EA580C] text-[#0F2347] shadow-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
               </button>
               <button type="button" onclick="scrollRow('beyond-sibling-row', 350)" aria-label="Scroll right"
-                      class="p-2 rounded-lg bg-white border border-[#1A202C]/15 hover:border-[#B8860B] text-[#1A202C] shadow-sm">
+                      class="p-2 rounded-lg bg-white border border-[#0F2347]/15 hover:border-[#EA580C] text-[#0F2347] shadow-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               </button>
             </div>
@@ -672,20 +833,20 @@
             <!-- 2x Beyond: BigOneLittleOne -->
             <article class="pricing-slide-featured p-6 rounded-2xl beyond-card-featured flex flex-col justify-between">
               <div>
-                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-[#B8860B] text-white mb-2.5">
+                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-[#EA580C] text-white mb-2.5">
                   40% Off Younger Sibling
                 </span>
-                <h4 class="font-display font-extrabold text-lg text-[#1A202C]">2x Beyond: BigOneLittleOne</h4>
+                <h4 class="font-display font-extrabold text-lg text-[#0F2347]">2x Beyond: BigOneLittleOne</h4>
                 <div class="mt-2 flex items-baseline gap-1">
-                  <span class="font-display font-extrabold text-3xl text-[#B8860B]">NGN 119,000</span>
+                  <span class="font-display font-extrabold text-3xl text-[#EA580C]">NGN 119,000</span>
                   <span class="text-xs text-[#64748B]">/ month</span>
                 </div>
-                <p class="mt-3 text-sm text-[#4A5568] leading-relaxed">
+                <p class="mt-3 text-sm text-[#334155] leading-relaxed">
                   Consecutive classes twice a week: 30 mins for the younger sibling (Pre-K or K) followed by 45 mins for the older sibling (Grades 1 to 6).
                 </p>
               </div>
               <button type="button" onclick="selectPlan('2x Beyond: BigOneLittleOne (NGN 119,000 / month)')"
-                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#B8860B] hover:bg-[#9E7309] text-white transition-colors">
+                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#EA580C] hover:bg-[#C2410C] text-white transition-colors">
                 Select BigOneLittleOne
               </button>
             </article>
@@ -693,20 +854,20 @@
             <!-- 2x Beyond SiblingsDiscount -->
             <article class="pricing-slide p-6 rounded-2xl beyond-card flex flex-col justify-between">
               <div>
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#B8860B]/12 text-[#B8860B] mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF0E6] text-[#EA580C] mb-2.5">
                   25% Off 2nd Child
                 </span>
-                <h4 class="font-display font-bold text-lg text-[#1A202C]">2x Beyond SiblingsDiscount</h4>
+                <h4 class="font-display font-bold text-lg text-[#0F2347]">2x Beyond SiblingsDiscount</h4>
                 <div class="mt-2 flex items-baseline gap-1">
-                  <span class="font-display font-extrabold text-3xl text-[#1A202C]">NGN 140,000</span>
+                  <span class="font-display font-extrabold text-3xl text-[#0F2347]">NGN 140,000</span>
                   <span class="text-xs text-[#64748B]">/ month</span>
                 </div>
-                <p class="mt-3 text-sm text-[#4A5568] leading-relaxed">
+                <p class="mt-3 text-sm text-[#334155] leading-relaxed">
                   Separate 45-min classes, twice a week per child.
                 </p>
               </div>
               <button type="button" onclick="selectPlan('2x Beyond SiblingsDiscount (NGN 140,000 / month)')"
-                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#B8860B]/10 border border-[#B8860B]/40 text-[#B8860B] hover:bg-[#B8860B] hover:text-white transition-colors">
+                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#EA580C]/10 border border-[#EA580C]/40 text-[#EA580C] hover:bg-[#EA580C] hover:text-white transition-colors">
                 Select Plan
               </button>
             </article>
@@ -714,20 +875,20 @@
             <!-- 1x Beyond SiblingsDiscount -->
             <article class="pricing-slide p-6 rounded-2xl beyond-card flex flex-col justify-between">
               <div>
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#B8860B]/12 text-[#B8860B] mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF0E6] text-[#EA580C] mb-2.5">
                   25% Off 2nd Child
                 </span>
-                <h4 class="font-display font-bold text-lg text-[#1A202C]">1x Beyond SiblingsDiscount</h4>
+                <h4 class="font-display font-bold text-lg text-[#0F2347]">1x Beyond SiblingsDiscount</h4>
                 <div class="mt-2 flex items-baseline gap-1">
-                  <span class="font-display font-extrabold text-3xl text-[#1A202C]">NGN 87,500</span>
+                  <span class="font-display font-extrabold text-3xl text-[#0F2347]">NGN 87,500</span>
                   <span class="text-xs text-[#64748B]">/ month</span>
                 </div>
-                <p class="mt-3 text-sm text-[#4A5568] leading-relaxed">
+                <p class="mt-3 text-sm text-[#334155] leading-relaxed">
                   Separate 45-min classes, once a week per child.
                 </p>
               </div>
               <button type="button" onclick="selectPlan('1x Beyond SiblingsDiscount (NGN 87,500 / month)')"
-                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#B8860B]/10 border border-[#B8860B]/40 text-[#B8860B] hover:bg-[#B8860B] hover:text-white transition-colors">
+                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#EA580C]/10 border border-[#EA580C]/40 text-[#EA580C] hover:bg-[#EA580C] hover:text-white transition-colors">
                 Select Plan
               </button>
             </article>
@@ -735,20 +896,20 @@
             <!-- 3x Beyond SiblingsDiscount -->
             <article class="pricing-slide p-6 rounded-2xl beyond-card flex flex-col justify-between">
               <div>
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#B8860B]/12 text-[#B8860B] mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF0E6] text-[#EA580C] mb-2.5">
                   25% Off 2nd Child
                 </span>
-                <h4 class="font-display font-bold text-lg text-[#1A202C]">3x Beyond SiblingsDiscount</h4>
+                <h4 class="font-display font-bold text-lg text-[#0F2347]">3x Beyond SiblingsDiscount</h4>
                 <div class="mt-2 flex items-baseline gap-1">
-                  <span class="font-display font-extrabold text-3xl text-[#1A202C]">NGN 201,250</span>
+                  <span class="font-display font-extrabold text-3xl text-[#0F2347]">NGN 201,250</span>
                   <span class="text-xs text-[#64748B]">/ month</span>
                 </div>
-                <p class="mt-3 text-sm text-[#4A5568] leading-relaxed">
+                <p class="mt-3 text-sm text-[#334155] leading-relaxed">
                   Separate 45-min classes, three times a week per child.
                 </p>
               </div>
               <button type="button" onclick="selectPlan('3x Beyond SiblingsDiscount (NGN 201,250 / month)')"
-                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#B8860B]/10 border border-[#B8860B]/40 text-[#B8860B] hover:bg-[#B8860B] hover:text-white transition-colors">
+                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#EA580C]/10 border border-[#EA580C]/40 text-[#EA580C] hover:bg-[#EA580C] hover:text-white transition-colors">
                 Select Plan
               </button>
             </article>
@@ -759,42 +920,39 @@
     </section>
 
     <!-- =========================================================================
-         4. SECTION TWO: KEYS ACADEMY (NAVY & GOLD WITH PIANO BACKGROUND IMAGERY)
+         4. SECTION TWO: KEYS ACADEMY (DEEP ROYAL BLUE & WARM AMBER)
          ========================================================================= -->
     <section id="keys-academy-section" data-brand-section="keys"
-             class="relative py-14 sm:py-20 bg-[#091024] text-[#F8FAFC] border-b border-white/10 overflow-hidden">
+             class="relative pb-14 sm:pb-20 bg-[#07132A] text-[#F8FAFC] border-b border-white/10 overflow-hidden">
 
-      <!-- Subtle Low-Opacity Background Photo (Black Kid Playing Piano) -->
-      <img src="https://images.pexels.com/photos/6437545/pexels-photo-6437545.jpeg?auto=compress&cs=tinysrgb&w=1600"
+      <!-- Repeating Piano Keys Strip Trim Matching the Flyer -->
+      <div class="piano-keys-strip relative z-20 w-full"></div>
+
+      <!-- Full-Bleed Piano Keys Background Photo + Luminous Concert Gradient Wash -->
+      <img src="https://images.pexels.com/photos/164743/pexels-photo-164743.jpeg?auto=compress&cs=tinysrgb&w=1600"
            alt="" aria-hidden="true"
            onerror="this.style.display='none'"
-           class="absolute inset-0 w-full h-full object-cover opacity-[0.12] pointer-events-none select-none" />
-      <div class="absolute inset-0 bg-gradient-to-b from-[#091024]/88 via-[#091024]/80 to-[#101A36]/94 pointer-events-none"></div>
+           class="absolute inset-0 w-full h-full object-cover object-center scale-105 opacity-95 pointer-events-none select-none" />
+      <div class="keys-backdrop-wash absolute inset-0 pointer-events-none"></div>
 
-      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 relative z-10 space-y-11">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-12 sm:pt-16 relative z-10 space-y-11">
 
         <!-- Brand Lockup Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-[#101A36] border border-[#D4AF37]/50 flex items-center justify-center shadow-lg shrink-0">
-              <svg width="32" height="28" viewBox="0 0 44 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M5 4H10V15.5L20 4H26.5L15.5 16.5L27 29.5H20.2L10 18V29.5H5V4Z" fill="#D4AF37"/>
-                <rect x="21" y="19" width="21" height="13" rx="1.5" fill="#F8FAFC"/>
-                <line x1="24" y1="19" x2="24" y2="32" stroke="#091024" stroke-width="0.8"/>
-                <line x1="27" y1="19" x2="27" y2="32" stroke="#091024" stroke-width="0.8"/>
-                <line x1="30" y1="19" x2="30" y2="32" stroke="#091024" stroke-width="0.8"/>
-                <line x1="33" y1="19" x2="33" y2="32" stroke="#091024" stroke-width="0.8"/>
-                <line x1="36" y1="19" x2="36" y2="32" stroke="#091024" stroke-width="0.8"/>
-                <line x1="39" y1="19" x2="39" y2="32" stroke="#091024" stroke-width="0.8"/>
-                <rect x="23" y="19" width="2" height="7.8" rx="0.4" fill="#091024"/>
-                <rect x="26" y="19" width="2" height="7.8" rx="0.4" fill="#091024"/>
-                <rect x="32" y="19" width="2" height="7.8" rx="0.4" fill="#091024"/>
-                <rect x="35" y="19" width="2" height="7.8" rx="0.4" fill="#091024"/>
-                <rect x="38" y="19" width="2" height="7.8" rx="0.4" fill="#091024"/>
+            <div class="w-14 h-12 rounded-2xl bg-[#0F2347] border border-[#FF8A4C]/50 flex items-center justify-center shadow-lg shrink-0 px-1.5">
+              <svg width="40" height="30" viewBox="0 0 50 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path fill="#FF8A4C" d="M3 4.5H8.3V16.2L18.9 4.5H25.3L14.3 16.9L23 31.5H16.9L10.2 20.1L8.3 22.1V31.5H3V4.5Z"/>
+                <path fill="#FFFFFF" d="M32.5 4.5H37.5L47.2 31.5H41.6L35 11.4L28.4 31.5H22.8L32.5 4.5Z"/>
+                <rect x="28.3" y="21.5" width="13.4" height="10" rx="1.2" fill="#FFFFFF"/>
+                <line x1="32.8" y1="21.5" x2="32.8" y2="31.5" stroke="#0F2347" stroke-width="0.9"/>
+                <line x1="37.2" y1="21.5" x2="37.2" y2="31.5" stroke="#0F2347" stroke-width="0.9"/>
+                <rect fill="#07132A" x="31.6" y="21.5" width="2.4" height="6" rx="0.4"/>
+                <rect fill="#07132A" x="36" y="21.5" width="2.4" height="6" rx="0.4"/>
               </svg>
             </div>
             <div>
-              <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#D4AF37]">Keys Academy with Tutor Dan</span>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#FF8A4C]">Keys Academy with Tutor Dan</span>
               <h2 class="font-display font-bold text-2xl sm:text-4xl text-[#F8FAFC]">
                 Piano &amp; Music Coaching
               </h2>
@@ -807,19 +965,19 @@
 
         <!-- Pitch Card Straight From Keys Academy FAQ + Tutor Dan Live Keyboard Photo (with Black Pianist Fallback) -->
         <div class="keys-card rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-5 relative min-h-[260px] bg-[#101A36]">
+          <div class="lg:col-span-5 relative min-h-[260px] bg-[#0F2347]">
             <img id="keys-feature-photo"
                  src="https://images.pexels.com/photos/8520425/pexels-photo-8520425.jpeg?auto=compress&cs=tinysrgb&w=1000"
                  alt="Tutor Dan playing the keyboard during a live piano coaching session"
-                 onerror="this.src='https://placehold.co/800x600/101A36/D4AF37?text=Keys+Academy+Piano+Coaching'"
+                 onerror="this.src='https://placehold.co/800x600/0F2347/FF8A4C?text=Keys+Academy+Piano+Coaching'"
                  class="w-full h-full object-cover object-top" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#091024]/75 via-transparent to-transparent"></div>
-            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#091024]/85 border border-[#D4AF37]/45 text-[#E8C766] text-xs font-bold">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#07132A]/75 via-transparent to-transparent"></div>
+            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#07132A]/90 border border-[#FF8A4C]/50 text-[#FF8A4C] text-xs font-bold">
               From Zero to Church-Ready
             </span>
           </div>
           <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
-            <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#D4AF37]">Why Keys Academy?</span>
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#FF8A4C]">Why Keys Academy?</span>
             <h3 class="mt-1 font-display font-bold text-xl sm:text-2xl text-[#F8FAFC]">
               Why Should My Child Learn the Piano?
             </h3>
@@ -834,19 +992,19 @@
 
         <!-- 3-Column Curriculum Highlights BEFORE Prices -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="p-6 rounded-2xl keys-card border-t-4 border-t-[#D4AF37]">
+          <div class="p-6 rounded-2xl keys-card border-t-4 border-t-[#EA580C]">
             <h4 class="font-display font-bold text-lg text-[#F8FAFC]">From Zero to Church-Ready</h4>
             <p class="mt-2.5 text-sm text-[#CBD5E1] leading-relaxed">
               Structured 1-on-1 private coaching for Kids, Teens, and Adults focused on modern Gospel and Contemporary Christian Music (CCM).
             </p>
           </div>
-          <div class="p-6 rounded-2xl keys-card border-t-4 border-t-[#D4AF37]">
+          <div class="p-6 rounded-2xl keys-card border-t-4 border-t-[#EA580C]">
             <h4 class="font-display font-bold text-lg text-[#F8FAFC]">Play-By-Ear Method</h4>
             <p class="mt-2.5 text-sm text-[#CBD5E1] leading-relaxed">
               Practical mastery of chord structures, inversions, ear training, and the Nashville Number System through a proven 1-year curriculum.
             </p>
           </div>
-          <div class="p-6 rounded-2xl keys-card border-t-4 border-t-[#D4AF37]">
+          <div class="p-6 rounded-2xl keys-card border-t-4 border-t-[#EA580C]">
             <h4 class="font-display font-bold text-lg text-[#F8FAFC]">Other Instruments Available</h4>
             <p class="mt-2.5 text-sm text-[#CBD5E1] leading-relaxed">
               Piano is our flagship track, and private tutors for Drums, Bass, and Guitar are also available based on tutor availability.
@@ -863,11 +1021,11 @@
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" onclick="scrollRow('keys-single-row', -350)" aria-label="Scroll left"
-                      class="p-2 rounded-lg bg-[#121E3D] border border-white/15 hover:border-[#D4AF37] text-[#F8FAFC]">
+                      class="p-2 rounded-lg bg-[#122852] border border-white/15 hover:border-[#FF8A4C] text-[#F8FAFC]">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
               </button>
               <button type="button" onclick="scrollRow('keys-single-row', 350)" aria-label="Scroll right"
-                      class="p-2 rounded-lg bg-[#121E3D] border border-white/15 hover:border-[#D4AF37] text-[#F8FAFC]">
+                      class="p-2 rounded-lg bg-[#122852] border border-white/15 hover:border-[#FF8A4C] text-[#F8FAFC]">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               </button>
             </div>
@@ -879,10 +1037,10 @@
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <h4 class="font-display font-extrabold text-xl text-[#F8FAFC]">2x Keys</h4>
-                  <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#D4AF37] text-[#091024]">Recommended</span>
+                  <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#EA580C] text-white">Recommended</span>
                 </div>
                 <div class="flex items-baseline gap-1">
-                  <span class="font-display font-extrabold text-3xl text-[#E8C766]">NGN 80,000</span>
+                  <span class="font-display font-extrabold text-3xl text-[#FF8A4C]">NGN 80,000</span>
                   <span class="text-xs text-[#94A3B8]">/ month</span>
                 </div>
                 <p class="mt-1 text-xs font-semibold text-[#CBD5E1]">45 mins, twice a week</p>
@@ -891,7 +1049,7 @@
                 </p>
               </div>
               <button type="button" onclick="selectPlan('2x Keys (NGN 80,000 / month)')"
-                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#D4AF37] hover:bg-[#E8C766] text-[#091024] transition-colors">
+                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#EA580C] hover:bg-[#F97316] text-white transition-colors">
                 Select 2x Keys
               </button>
             </article>
@@ -912,7 +1070,7 @@
                 </p>
               </div>
               <button type="button" onclick="selectPlan('1x Keys (NGN 50,000 / month)')"
-                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#D4AF37]/15 border border-[#D4AF37]/45 text-[#E8C766] hover:bg-[#D4AF37] hover:text-[#091024] transition-colors">
+                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#EA580C]/20 border border-[#FF8A4C]/50 text-[#FF8A4C] hover:bg-[#EA580C] hover:text-white transition-colors">
                 Select 1x Keys
               </button>
             </article>
@@ -933,7 +1091,7 @@
                 </p>
               </div>
               <button type="button" onclick="selectPlan('3x Keys (NGN 115,000 / month)')"
-                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#D4AF37]/15 border border-[#D4AF37]/45 text-[#E8C766] hover:bg-[#D4AF37] hover:text-[#091024] transition-colors">
+                      class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#EA580C]/20 border border-[#FF8A4C]/50 text-[#FF8A4C] hover:bg-[#EA580C] hover:text-white transition-colors">
                 Select 3x Keys
               </button>
             </article>
@@ -952,10 +1110,10 @@
               <div>
                 <div class="flex flex-wrap items-center gap-2 mb-2">
                   <h4 class="font-display font-extrabold text-lg text-[#F8FAFC]">SiblingBundle (Joint Class)</h4>
-                  <span class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-[#D4AF37] text-[#091024]">60% Off 2nd Child</span>
+                  <span class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-[#EA580C] text-white">60% Off 2nd Child</span>
                 </div>
                 <div class="flex items-baseline gap-1">
-                  <span class="font-display font-extrabold text-3xl text-[#E8C766]">NGN 112,000</span>
+                  <span class="font-display font-extrabold text-3xl text-[#FF8A4C]">NGN 112,000</span>
                   <span class="text-xs text-[#94A3B8]">/ month</span>
                 </div>
                 <p class="mt-2 text-sm text-[#CBD5E1] leading-relaxed">
@@ -963,7 +1121,7 @@
                 </p>
               </div>
               <button type="button" onclick="selectPlan('SiblingBundle Joint Class (NGN 112,000 / month)')"
-                      class="shrink-0 py-2.5 px-5 rounded-xl text-sm font-bold bg-[#D4AF37] hover:bg-[#E8C766] text-[#091024] transition-colors">
+                      class="shrink-0 py-2.5 px-5 rounded-xl text-sm font-bold bg-[#EA580C] hover:bg-[#F97316] text-white transition-colors">
                 Select SiblingBundle
               </button>
             </article>
@@ -1077,17 +1235,17 @@
         <div class="p-6 sm:p-9 rounded-2xl adaptive-card grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <!-- Left: Studio Portrait (Automatically checks tutor-dan.jpg and common filename/extension variants) -->
           <div class="md:col-span-4 flex flex-col items-center">
-            <div class="relative w-52 h-64 sm:w-60 sm:h-72 rounded-2xl overflow-hidden border-2 border-[var(--accent)] shadow-xl bg-[#101A36] flex items-center justify-center">
+            <div class="relative w-52 h-64 sm:w-60 sm:h-72 rounded-2xl overflow-hidden border-2 border-[var(--accent)] shadow-xl bg-[#0F2347] flex items-center justify-center">
               <img id="tutor-dan-photo" src="./tutor-dan.jpg" alt="Daniel Olanrewaju, Tutor Dan"
                    class="w-full h-full object-cover object-top" />
 
               <!-- Clean public fallback shown only if no portrait file is found on the host -->
-              <div id="portrait-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-5 bg-gradient-to-b from-[#101A36] to-[#091024]">
-                <div class="w-16 h-16 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/50 text-[#E8C766] flex items-center justify-center font-display font-extrabold text-2xl">
+              <div id="portrait-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-5 bg-gradient-to-b from-[#0F2347] to-[#07132A]">
+                <div class="w-16 h-16 rounded-full bg-[#EA580C]/20 border border-[#FF8A4C]/55 text-[#FF8A4C] flex items-center justify-center font-display font-extrabold text-2xl">
                   TD
                 </div>
                 <span class="mt-3 font-display font-bold text-sm text-white">Daniel Olanrewaju</span>
-                <span class="mt-1 text-xs font-medium text-[#D4AF37]">Founder &amp; Lead Instructor</span>
+                <span class="mt-1 text-xs font-medium text-[#FF8A4C]">Founder &amp; Lead Instructor</span>
               </div>
             </div>
           </div>
@@ -1097,104 +1255,92 @@
             <span class="text-xs font-bold uppercase tracking-[0.2em] theme-accent">Founder &amp; Lead Instructor</span>
             <h2 class="font-display font-extrabold text-2xl sm:text-3xl theme-text-primary">About Tutor Dan</h2>
             <p class="text-sm sm:text-base theme-text-secondary leading-relaxed">
-              Daniel Olanrewaju, widely known by his students as Tutor Dan, is a multi-instrumentalist, educator, Mechanical Engineering student, and founder of BeyondClass and Keys Academy. His musical journey began on the drums at age five before he transitioned to the piano in 2018, developing a practical play-by-ear approach tailored for modern Gospel and Contemporary Christian Music. Alongside music coaching, Tutor Dan brings a structured, first-principles teaching style to elementary academics, helping Pre-K through Grade 6 learners build lasting confidence in Reading, English, Math, and General Science. Through live 1-on-1 online classes, he works with families across Nigeria, the United States, the United Kingdom, and Canada, focusing on clear weekly milestones and real mastery rather than rote memorization.
+              Daniel Olanrewaju, widely known by his students as Tutor Dan, is a multi-instrumentalist, educator, Mechanical Engineering student, and founder of BeyondClass and Keys Academy. His musical journey began on the drums at age five before he transitioned to the piano in 2018, developing a practical play-by-ear approach tailored for modern Gospel and Contemporary Christian Music. Alongside music coaching, Tutor Dan brings a structured, first-principles teaching style to elementary academics, helping Pre-K through Grade 6 learners build lasting confidence in Reading, English, Math, and General Science. Through live 1-on-1 online classes, he works with families across Nigeria, the US, the UK, and more, focusing on clear weekly milestones and real mastery rather than rote memorization.
             </p>
           </div>
         </div>
 
-        <!-- Compact 2-Column Bottom Band: FAQ Accordion & WhatsApp Booking Form -->
-        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- FAQ Accordion (Left) + Conversion-First WhatsApp Booking Form (Right) -->
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
-          <!-- Left: FAQ Accordion -->
-          <div class="lg:col-span-5 space-y-3">
-            <div class="mb-4">
-              <span class="text-xs font-bold uppercase tracking-[0.2em] theme-accent">Quick Answers</span>
-              <h2 class="mt-1 font-display font-extrabold text-2xl theme-text-primary">Frequently Asked Questions</h2>
-            </div>
+          <!-- Left: Compact FAQ Accordion -->
+          <div class="lg:col-span-5 p-6 sm:p-7 rounded-2xl adaptive-card">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] theme-accent">Parent FAQ</span>
+            <h2 class="mt-1 font-display font-extrabold text-2xl theme-text-primary">Quick Answers</h2>
+            <p class="mt-1.5 text-sm theme-text-secondary">
+              Everything you need to know before your child's first session.
+            </p>
 
-            <div class="faq-item rounded-xl adaptive-card overflow-hidden">
-              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 p-4 text-left font-display font-bold text-sm sm:text-base theme-text-primary" aria-expanded="false">
-                <span>How does monthly billing work?</span>
-                <span class="faq-icon theme-accent text-lg leading-none shrink-0">+</span>
-              </button>
-              <div class="faq-content">
-                <div class="faq-inner px-4 pb-4 text-sm theme-text-secondary leading-relaxed">
-                  All tuition plans run on a standard 4-week monthly cycle. Payments are made in advance for the upcoming month, and your initial payment date sets your recurring monthly due date.
+            <div class="mt-5 divide-y theme-border">
+              <!-- FAQ 1 -->
+              <div class="faq-item py-3.5 open">
+                <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 text-left font-bold text-sm theme-text-primary" aria-expanded="true">
+                  <span>How are live classes held and how does billing work?</span>
+                  <span class="faq-icon text-lg font-bold theme-accent shrink-0">-</span>
+                </button>
+                <div class="faq-content">
+                  <div class="faq-inner">
+                    <p class="pt-2.5 text-sm theme-text-secondary leading-relaxed">
+                      All classes are taught live 1-on-1 on Google Meet, supported by weekly notes and practice goals on Google Classroom. Tuition is billed upfront on a 4-week monthly cycle.
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="faq-item rounded-xl adaptive-card overflow-hidden">
-              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 p-4 text-left font-display font-bold text-sm sm:text-base theme-text-primary" aria-expanded="false">
-                <span>What tech setup do students need?</span>
-                <span class="faq-icon theme-accent text-lg leading-none shrink-0">+</span>
-              </button>
-              <div class="faq-content">
-                <div class="faq-inner px-4 pb-4 text-sm theme-text-secondary leading-relaxed">
-                  All classes are held live on Google Meet, supported by a dedicated Google Classroom hub for weekly materials. Academic students need a laptop or tablet, stable internet, and a notebook. Piano students also need a keyboard with at least 61 keys.
+              <!-- FAQ 2 -->
+              <div class="faq-item py-3.5">
+                <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 text-left font-bold text-sm theme-text-primary" aria-expanded="false">
+                  <span>What equipment does my child need?</span>
+                  <span class="faq-icon text-lg font-bold theme-accent shrink-0">+</span>
+                </button>
+                <div class="faq-content">
+                  <div class="faq-inner">
+                    <p class="pt-2.5 text-sm theme-text-secondary leading-relaxed">
+                      For BeyondClass, a laptop or tablet with a stable internet connection and a notebook is all you need. For Keys Academy, students need a 61-key (or larger) keyboard or piano and a device positioned so Tutor Dan can see their hands clearly.
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="faq-item rounded-xl adaptive-card overflow-hidden">
-              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 p-4 text-left font-display font-bold text-sm sm:text-base theme-text-primary" aria-expanded="false">
-                <span>Are Drums, Bass, and Guitar lessons available?</span>
-                <span class="faq-icon theme-accent text-lg leading-none shrink-0">+</span>
-              </button>
-              <div class="faq-content">
-                <div class="faq-inner px-4 pb-4 text-sm theme-text-secondary leading-relaxed">
-                  Yes. Piano is our flagship track led directly by Tutor Dan, and vetted private tutors for Drums, Bass, and Guitar are also available based on tutor availability. Mention your preferred instrument in the inquiry form.
+              <!-- FAQ 3 -->
+              <div class="faq-item py-3.5">
+                <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 text-left font-bold text-sm theme-text-primary" aria-expanded="false">
+                  <span>Can we reschedule a class if something comes up?</span>
+                  <span class="faq-icon text-lg font-bold theme-accent shrink-0">+</span>
+                </button>
+                <div class="faq-content">
+                  <div class="faq-inner">
+                    <p class="pt-2.5 text-sm theme-text-secondary leading-relaxed">
+                      Yes. Simply give advance notice on WhatsApp before the scheduled slot and we will arrange a makeup session at a mutually convenient time within the cycle.
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="faq-item rounded-xl adaptive-card overflow-hidden">
-              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 p-4 text-left font-display font-bold text-sm sm:text-base theme-text-primary" aria-expanded="false">
-                <span>How are BigOneLittleOne and SiblingBundle scheduled?</span>
-                <span class="faq-icon theme-accent text-lg leading-none shrink-0">+</span>
-              </button>
-              <div class="faq-content">
-                <div class="faq-inner px-4 pb-4 text-sm theme-text-secondary leading-relaxed">
-                  For academics, BigOneLittleOne runs consecutively twice a week (30 minutes for the Pre-K or K child followed by 45 minutes for the older sibling), while standard SiblingsDiscount plans use separate 45-minute slots. For music, SiblingBundle gives two siblings a shared 1-hour back-to-back piano slot twice a week.
+              <!-- FAQ 4 -->
+              <div class="faq-item py-3.5">
+                <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 text-left font-bold text-sm theme-text-primary" aria-expanded="false">
+                  <span>Do you accept students outside Nigeria?</span>
+                  <span class="faq-icon text-lg font-bold theme-accent shrink-0">+</span>
+                </button>
+                <div class="faq-content">
+                  <div class="faq-inner">
+                    <p class="pt-2.5 text-sm theme-text-secondary leading-relaxed">
+                      Yes. Tutor Dan teaches families across Nigeria, the US, the UK, and more, working smoothly across time zones for after-school and weekend slots.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Right: Zero-Backend WhatsApp Inquiry Builder -->
+          <!-- Right: Zero-Backend WhatsApp Inquiry Builder (Conversion Form First, Undecided Chat Secondary Below) -->
           <div id="booking-form-card" class="lg:col-span-7 p-6 sm:p-7 rounded-2xl adaptive-card">
-            <span class="text-xs font-bold uppercase tracking-[0.2em] theme-accent">Start Today</span>
-            <h2 class="mt-1 font-display font-extrabold text-2xl theme-text-primary">Connect with Tutor Dan on WhatsApp</h2>
-
-            <!-- Friction-Free Direct Chat Option for Undecided Parents -->
-            <div class="mt-4 p-4 sm:p-5 rounded-xl theme-bg-secondary border theme-border">
-              <h3 class="font-display font-bold text-base sm:text-lg theme-text-primary">Not decided yet?</h3>
-              <p class="mt-1 text-sm theme-text-secondary leading-relaxed">
-                Want to ask about grade placement, instruments, or scheduling first? Message Tutor Dan directly on WhatsApp to discuss your options without filling out a form.
-              </p>
-              <a href="https://wa.me/2347043838211?text=Hello%20Tutor%20Dan%2C%20I%20would%20like%20to%20discuss%20class%20options%20for%20BeyondClass%20or%20Keys%20Academy."
-                 target="_blank" rel="noopener noreferrer"
-                 class="mt-4 w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl text-sm sm:text-base font-bold bg-[#16A34A] hover:bg-[#15803D] text-white transition-colors shadow-md">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.453.797 3.094 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.484-5.297-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.203 0 .469-.078.734.563.281.656.938 2.281 1.016 2.453.078.172.141.375.031.594-.109.219-.172.359-.328.547-.156.188-.344.422-.484.563-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.625.328.156.516.141.703-.078.188-.219.813-.953 1.031-1.281.219-.328.438-.281.734-.172.297.109 1.906.906 2.234 1.063.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/>
-                </svg>
-                Chat with Tutor Dan on WhatsApp
-              </a>
-            </div>
-
-            <!-- Divider into the Structured Form -->
-            <div class="relative my-6 flex items-center">
-              <div class="flex-grow border-t theme-border"></div>
-              <span class="px-3 text-xs font-bold uppercase tracking-wider theme-text-muted">Already made your choice?</span>
-              <div class="flex-grow border-t theme-border"></div>
-            </div>
-
-            <div>
-              <h3 class="font-display font-bold text-lg theme-text-primary">Send a Package Inquiry</h3>
-              <p class="mt-1 text-sm theme-text-secondary">
-                Select your preferred plan below to open a pre-filled WhatsApp booking message.
-              </p>
-            </div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] theme-accent">Ready to Enroll</span>
+            <h2 class="mt-1 font-display font-extrabold text-2xl theme-text-primary">Book Your Child's Classes</h2>
+            <p class="mt-1.5 text-sm theme-text-secondary">
+              Pick a package and share a few quick details below to open a pre-filled WhatsApp booking message directly with Tutor Dan.
+            </p>
 
             <form id="whatsapp-form" class="mt-5 space-y-4" novalidate>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1257,13 +1403,25 @@
               <div id="form-error" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-500 text-xs font-medium"></div>
 
               <button type="submit"
-                      class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl text-sm sm:text-base font-bold theme-accent-bg transition-colors shadow-lg">
+                      class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl text-sm sm:text-base font-bold theme-accent-bg transition-colors shadow-lg">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.453.797 3.094 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.484-5.297-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.203 0 .469-.078.734.563.281.656.938 2.281 1.016 2.453.078.172.141.375.031.594-.109.219-.172.359-.328.547-.156.188-.344.422-.484.563-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.625.328.156.516.141.703-.078.188-.219.813-.953 1.031-1.281.219-.328.438-.281.734-.172.297.109 1.906.906 2.234 1.063.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/>
                 </svg>
-                Send Inquiry on WhatsApp
+                Send Booking Inquiry on WhatsApp
               </button>
             </form>
+
+            <!-- Quiet Secondary Option Below Form for Undecided Parents -->
+            <div class="mt-6 pt-4 border-t theme-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="text-xs sm:text-sm theme-text-muted">
+                Not sure which plan fits best yet? Have a quick chat first.
+              </p>
+              <a href="https://wa.me/2347043838211?text=Hello%20Tutor%20Dan%2C%20I%20would%20like%20to%20discuss%20class%20options%20for%20BeyondClass%20or%20Keys%20Academy."
+                 target="_blank" rel="noopener noreferrer"
+                 class="shrink-0 inline-flex items-center justify-center gap-1.5 py-2 px-3.5 rounded-xl text-xs font-bold theme-accent-soft hover:opacity-90 transition-opacity">
+                Ask on WhatsApp &rarr;
+              </a>
+            </div>
           </div>
         </div>
       </div>
